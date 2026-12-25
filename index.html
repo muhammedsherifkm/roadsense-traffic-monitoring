@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#101a2b" />
+  <title>RoadSense | Live Traffic Intelligence</title>
+  <link rel="preconnect" href="https://unpkg.com">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#">
+        <span class="brand-mark">R</span>
+        <span><strong>RoadSense</strong><small>TRAFFIC INTELLIGENCE</small></span>
+      </a>
+      <div class="side-label">WORKSPACE</div>
+      <a class="nav-item active" href="#"><span>▦</span> Live dashboard</a>
+      <a class="nav-item" href="#map-panel"><span>⌖</span> Traffic map</a>
+      <a class="nav-item" href="#insights"><span>▤</span> Traffic insights</a>
+      <div class="side-label source-label">DATA SOURCES</div>
+      <div class="source-row"><i class="dot green"></i><span>Demo GPS network</span><b>ON</b></div>
+      <div class="source-row"><i class="dot blue"></i><span>OpenStreetMap</span><b>ON</b></div>
+      <div class="source-row"><i class="dot gray"></i><span>Traffic cameras</span><b>FUTURE</b></div>
+      <div class="sidebar-bottom">
+        <div class="prototype-tag">COLLEGE PROTOTYPE</div>
+        <p>RoadSense V1.0<br><span>Demonstration data only</span></p>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div>
+          <div class="eyebrow">TRAFFIC OVERVIEW / KERALA</div>
+          <h1>Live traffic dashboard</h1>
+          <p class="subtitle">Understand road activity from connected users and traffic estimates.</p>
+        </div>
+        <div class="top-actions">
+          <span class="live-pill"><i class="dot green pulse"></i> DEMO LIVE</span>
+          <button class="icon-button" id="refreshBtn" title="Refresh demo data">↻</button>
+          <div class="avatar">RS</div>
+        </div>
+      </header>
+
+      <section class="notice">
+        <span class="notice-icon">ⓘ</span>
+        <span><strong>Prototype mode:</strong> Vehicle markers and traffic figures are simulated. Your own location is used only if you grant browser permission.</span>
+      </section>
+
+      <section class="stats-grid" id="insights">
+        <article class="stat-card">
+          <div class="stat-top"><span>CONNECTED TEST USERS</span><span class="stat-icon cyan">⌖</span></div>
+          <div class="stat-value" id="connectedCount">12</div>
+          <div class="stat-foot"><span class="positive">● Demo network</span><span>Simulated</span></div>
+        </article>
+        <article class="stat-card">
+          <div class="stat-top"><span>OBSERVED DEMO VEHICLES</span><span class="stat-icon violet">▣</span></div>
+          <div class="stat-value" id="vehicleCount">38</div>
+          <div class="stat-foot"><span>Across demo segments</span><span>Estimated</span></div>
+        </article>
+        <article class="stat-card">
+          <div class="stat-top"><span>TRAFFIC DENSITY</span><span class="stat-icon amber">⌁</span></div>
+          <div class="stat-value" id="densityValue">Moderate</div>
+          <div class="density-meter"><span id="densityBar"></span></div>
+          <div class="stat-foot"><span id="densityNote">Demo traffic level</span><span id="densityPercent">54%</span></div>
+        </article>
+        <article class="stat-card">
+          <div class="stat-top"><span>AVERAGE SPEED</span><span class="stat-icon green">↗</span></div>
+          <div class="stat-value"><span id="speedValue">32</span><small> km/h</small></div>
+          <div class="stat-foot"><span>Illustrative estimate</span><span>Not live API</span></div>
+        </article>
+      </section>
+
+      <section class="content-grid">
+        <article class="panel map-panel" id="map-panel">
+          <div class="panel-header">
+            <div><h2>Traffic map</h2><p>Explore the demo area and connected test vehicles.</p></div>
+            <div class="map-actions">
+              <button class="small-button" id="locateBtn">◎ My location</button>
+              <button class="small-button" id="demoBtn">＋ Add demo user</button>
+            </div>
+          </div>
+          <div id="map"></div>
+          <div class="map-legend">
+            <span><i class="legend-dot user-dot"></i> Your location</span>
+            <span><i class="legend-dot connected-dot"></i> Demo user</span>
+            <span><i class="legend-line"></i> Road network</span>
+          </div>
+        </article>
+
+        <aside class="panel activity-panel">
+          <div class="panel-header"><div><h2>Road activity</h2><p>Illustrative nearby activity</p></div><span class="more">•••</span></div>
+          <div class="road-card">
+            <div class="road-head"><strong>Central road segment</strong><span class="tag moderate">MODERATE</span></div>
+            <p>Demo segment · Both directions</p>
+            <div class="road-metrics"><div><strong>32 <small>km/h</small></strong><span>Avg. speed</span></div><div><strong>18</strong><span>Est. vehicles</span></div></div>
+            <div class="progress"><span style="width:54%"></span></div>
+          </div>
+          <div class="road-card">
+            <div class="road-head"><strong>Market junction</strong><span class="tag busy">BUSY</span></div>
+            <p>Demo segment · Northbound</p>
+            <div class="road-metrics"><div><strong>19 <small>km/h</small></strong><span>Avg. speed</span></div><div><strong>27</strong><span>Est. vehicles</span></div></div>
+            <div class="progress"><span class="busy-bar" style="width:78%"></span></div>
+          </div>
+          <div class="road-card">
+            <div class="road-head"><strong>College junction</strong><span class="tag clear">CLEAR</span></div>
+            <p>Demo segment · Eastbound</p>
+            <div class="road-metrics"><div><strong>41 <small>km/h</small></strong><span>Avg. speed</span></div><div><strong>8</strong><span>Est. vehicles</span></div></div>
+            <div class="progress"><span class="clear-bar" style="width:26%"></span></div>
+          </div>
+          <div class="updated">Last demo refresh: <span id="updatedAt">just now</span></div>
+        </aside>
+      </section>
+
+      <section class="bottom-grid">
+        <article class="panel info-panel">
+          <div class="panel-header"><div><h2>How RoadSense works</h2><p>Three data sources will power the future platform.</p></div></div>
+          <div class="source-cards">
+            <div class="source-card"><span class="source-symbol gps">⌖</span><div><strong>Consented GPS</strong><p>Participating users share temporary location updates.</p><small class="status-demo">ACTIVE · SIMULATED</small></div></div>
+            <div class="source-card"><span class="source-symbol api">⌁</span><div><strong>Traffic data APIs</strong><p>External providers can supply road speed and congestion estimates.</p><small class="status-planned">PLANNED IN NEXT PHASE</small></div></div>
+            <div class="source-card"><span class="source-symbol ai">▣</span><div><strong>Authorized cameras</strong><p>Computer vision can estimate vehicle counts within camera coverage.</p><small class="status-planned">PLANNED IN FUTURE</small></div></div>
+          </div>
+        </article>
+        <article class="panel route-panel">
+          <div class="panel-header"><div><h2>Route intelligence</h2><p>Prototype route recommendation</p></div><span class="route-icon">↗</span></div>
+          <div class="route-empty"><div class="route-graphic">⇢</div><strong>Alternative routes coming next</strong><p>Route suggestions will use road conditions, restrictions and travel-time estimates.</p><button class="outline-button" id="routeInfoBtn">How routing will work</button></div>
+        </article>
+      </section>
+
+      <footer>RoadSense V1.0 <span>•</span> College prototype <span>•</span> Location sharing is opt-in</footer>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
